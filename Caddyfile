@@ -1,0 +1,6 @@
+# SITE_ADDRESS 由 docker-compose.yml 传入
+# 无域名时为 :80（纯 HTTP）；有域名后改成域名，例如 aistock.example.com，Caddy 会自动申请并续期 HTTPS 证书
+{$SITE_ADDRESS::80} {
+    encode zstd gzip
+    reverse_proxy app:8000
+}
